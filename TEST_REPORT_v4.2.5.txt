@@ -1,0 +1,18 @@
+PHCN HO HAP - TEST REPORT v4.2.5
+
+Phạm vi thay đổi:
+- Thêm thông báo inline "Created by Truong Anh" cạnh tên ứng dụng.
+- Thông báo tự ẩn sau 6 giây và có nút × để đóng ngay.
+- Thêm dấu bản quyền cố định "© Created by Truong Anh" ở chân trang.
+- Thông báo ở trong luồng bố cục (inline-flex), không dùng position fixed/absolute, không phủ lên nội dung.
+
+Kiểm tra kỹ thuật:
+- node --check app.js: PASS.
+- HTMLParser đọc index.html: PASS.
+- Xác nhận timer 6000 ms và nút đóng: PASS.
+- Xác nhận dòng bản quyền cố định trong footer: PASS.
+- Xác nhận CSS thông báo không dùng fixed/absolute overlay: PASS.
+- Không thêm framework, CDN hoặc thư viện ngoài: PASS.
+
+Lưu ý:
+- Đã kiểm tra tĩnh mã nguồn; chưa thực hiện kiểm thử trực quan trên mọi trình duyệt/thiết bị thực tế.

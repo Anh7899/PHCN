@@ -1,0 +1,44 @@
+PHCN HÔ HẤP v4.2.6 — TEST REPORT
+Ngày: 11/12/2026
+
+1. CẤU TRÚC VÀ GIAO DIỆN
+- index.html: tham chiếu style.css và app.js bằng đường dẫn tương đối ở thư mục gốc.
+- START-WINDOWS.bat: mở %~dp0index.html; không phụ thuộc thư mục làm việc hiện tại.
+- index.html: giữ nguyên so với index(2).html được cung cấp.
+- style.css: giữ nguyên byte-for-byte so với style(2).css được cung cấp.
+- app.js: node --check PASS.
+- HTMLParser: PASS.
+- tinycss2 CSS parse: 0 lỗi cú pháp.
+- 18 định nghĩa phiếu được nạp trong Node VM: PASS.
+- Không thêm framework/CDN/thư viện ngoài.
+
+2. KIỂM THỬ LOGIC TỰ ĐỘNG (DỮ LIỆU TỔNG HỢP)
+40/40 PASS:
+- CAT: 7/8 mục không xuất tổng cuối; 8/8 mục chọn 0 cho kết quả 0/40.
+- Barthel: 9/10 mục không xuất tổng cuối; 10/10 mục chọn 0 cho kết quả 0/100; tất cả điểm tối đa cho 100/100.
+- NEWS2: Scale 2, SpO2 94% khí phòng = 0; đang thở oxy = 3 (1 điểm SpO2 + 2 điểm oxy); thông số đơn lẻ đạt 3 điểm kích hoạt cảnh báo.
+- GCS: E4/V-NT/M6 có lý do NT không cộng tổng /15.
+- FIM: toàn 1 = 18/126 (vận động 13/91, nhận thức 5/35); toàn 7 = 126/126.
+- MRC: NT không cộng tổng; toàn 0 = 0/60; toàn 5 = 60/60.
+- Inhaler: 6 bước Không áp dụng cho kết quả “Chưa có bước có thể đánh giá”, không kết luận đạt.
+- 6MWT: pre SpO2 88%, during 90%, post 91% không bị coi là mâu thuẫn; during 87% với nadir khai báo 90% bị báo sai khác cùng giai đoạn; during 79% tạo cảnh báo an toàn độc lập; phương pháp thủ công thiếu nguồn không tạo dự đoán; phiếu draft không xuất tỷ lệ; bản ghi hoàn tất 400/500 m xuất 80%.
+- Phương trình 6MWD: Jenkins và Enright nam/nữ được so với phép tính hệ số độc lập; Jenkins tuổi 44 bị chặn ngoài phạm vi 45–85; snapshot đã lưu không thay đổi khi sửa nhân trắc hồ sơ.
+- GOLD ABE: ≥1 đợt cấp trung bình xếp E; hai thang trái ngược không tự chọn A/B; chỉ CAT 9 xếp A; CAT 10 xếp B.
+
+3. KIỂM TRA KHÔNG HOÀN TẤT / CHƯA THỰC HIỆN
+- Chưa chạy end-to-end trên Chrome/Edge thực tế: môi trường thực thi chặn điều hướng Chromium tới file:// và localhost.
+- Chưa thực hiện thao tác thực tế trên điện thoại.
+- Chưa tải DOCX thật và mở bằng Microsoft Word/LibreOffice; chưa kiểm tra document.xml sau khi tạo trong trình duyệt.
+- Chưa kiểm thử đầy đủ JSON round-trip qua UI; mới rà soát cấu trúc/migration trong mã và kiểm tra logic tổng hợp.
+- Chưa kiểm thử hết mọi ranh giới NEWS2, mọi điểm CAT/Barthel, mọi giới hạn tuổi cho cả hai giới, mọi trường hợp 6MWT và mọi kiểu legacy import.
+- Chưa xác minh bản ký gốc QĐ 2131/QĐ-BYT 2026 từ cổng Bộ Y tế; ứng dụng ghi rõ các đường dẫn QĐ là bản đăng lại.
+
+4. GIỚI HẠN LÂM SÀNG
+- 32 kiểm thử là kiểm thử logic bằng dữ liệu tổng hợp, không phải xác nhận hiệu lực lâm sàng.
+- Phương trình 6MWD theo Jenkins/Enright được xây dựng trên quần thể nghiên cứu không phải quần thể Việt Nam; không ngoại suy ngoài phạm vi nghiên cứu.
+- Barthel dùng phiên bản WS/T 431—2023 của Trung Quốc, không được gọi là phiên bản Bộ Y tế Việt Nam.
+- CAT/FIM có vấn đề bản quyền/cấp phép; cơ sở phải xác nhận quyền sử dụng.
+- Mốc diễn giải cần xác nhận bởi bác sĩ/đơn vị PHCN hô hấp trước khi dùng trong chăm sóc chính thức.
+
+KẾT LUẬN
+Đã sửa logic có thể kiểm thử và giữ nguyên giao diện cũ (index.html/style.css). Không tuyên bố hoàn tất kiểm định lâm sàng hoặc kiểm thử end-to-end DOCX/UI. Cần phê duyệt chuyên môn và kiểm thử tại cơ sở trước khi sử dụng chính thức.
